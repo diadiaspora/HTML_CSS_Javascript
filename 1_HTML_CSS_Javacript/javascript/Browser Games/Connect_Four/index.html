@@ -10,11 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap"
     rel="stylesheet">
     <link href="css/main.css" rel="stylesheet" type="text/css" />
-    <script defer src="js/main.js"></script>
+   
 </head>
 
 <body>
     <header>CONNECT FOUR</header>
+
     <h1></h1>
     <p>First player to connect 4 of their chips in a row wins! </p>
 <section id="markers">
@@ -77,7 +78,26 @@
         <div id="c5r0"></div>
         <div id="c6r0"></div>
     </section>
-    <button id="play">PLAY AGAIN</button>
+    <div id="celebration">
+        <div class="message">
+            <h2 id="winner-text"></h2>
+    
+            <p>
+                "There is nothing wrong with America that cannot be cured by what is right with America."
+                <br>
+                — Bill Clinton
+            </p>
+            <p style="color: orange;"> Whether you're red or blue, we're strongest when we're united. <br>
+              </p>  
+              <p>
+                Congratulations to the winner—and Happy Independence Day! 🇺🇸</p>
+    
+            <button id="play">PLAY AGAIN</button>
+        </div>
+    </div>
+   
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script defer src="js/main.js"></script>
 </body>
 
 </html>

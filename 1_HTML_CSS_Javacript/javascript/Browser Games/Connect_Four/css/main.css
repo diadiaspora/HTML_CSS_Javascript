@@ -15,6 +15,7 @@ body {
     radial-gradient(circle at top,#dfefff,#8fb7ff 55%,#3c4b72);
   font-family: "DM Mono", sans-serif;
    margin-bottom: 1vmin;
+   overflow-x: auto;
 }
 
 header{
@@ -94,11 +95,14 @@ p {
     0 18px 35px rgba(0,0,0,.45);
 }
 
-#board div{
+#board div {
+  position: relative;
+  overflow: hidden;   /* keeps sparks inside the circle */
 
-  width:80px;
-  height:80px;
-  border-radius:50%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+
   background:
     radial-gradient(
       circle at 35% 30%,
@@ -111,6 +115,22 @@ p {
       inset 0 8px 10px rgba(255,255,255,.6),
       inset 0 -10px 15px rgba(0,0,0,.45),
       0 2px 3px rgba(0,0,0,.25);
+
+      
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:radial-gradient(circle, white 0%, #fff8cc 70%, transparent 100%);
+    pointer-events:none;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
 }
 
 button{
@@ -133,4 +153,98 @@ button:hover{
   box-shadow:
       0 10px 18px rgba(0,0,0,.45);
       cursor: pointer;
+}
+
+#celebration{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.85);
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:.5s;
+}
+
+#celebration.show{
+    opacity:1;
+    pointer-events:all;
+}
+
+.message{
+    text-align:center;
+
+    color:white;
+
+    max-width:700px;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    background:rgba(20,20,20,.9);
+
+    box-shadow:0 0 40px rgba(255,255,255,.2);
+}
+
+#winner-text{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.message p{
+    font-size:1.2rem;
+    line-height:1.6;
+}
+
+.spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+
+    transform: translate(-50%, -50%);
+    animation: chipFirework .55s ease-out forwards;
+}
+
+@keyframes chipFirework {
+
+    0%{
+        transform:translate(-50%,-50%) scale(.1);
+        opacity:1;
+
+        box-shadow:
+        0 0 white,
+        0 0 white,
+        0 0 white,
+        0 0 white,
+        0 0 white,
+        0 0 white,
+        0 0 white,
+        0 0 white;
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%) scale(1);
+        opacity:0;
+
+        box-shadow:
+         0 -22px white,
+         16px -16px white,
+         22px 0 white,
+         16px 16px white,
+         0 22px white,
+        -16px 16px white,
+        -22px 0 white,
+        -16px -16px white;
+    }
 }
