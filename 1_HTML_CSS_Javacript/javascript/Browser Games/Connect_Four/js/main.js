@@ -47,6 +47,7 @@ const markerEls = [...document.querySelectorAll('#markers > div')]; //convert th
 /*----- event listeners -----*/
 
 document.getElementById('markers').addEventListener('click', handleDrop);
+playAgainBtn.addEventListener('click', init);
 
 /*----- functions -----*/
 //The init functions purpose is to initialize all state, tnen call render()
@@ -101,10 +102,18 @@ function handleDrop(evt) {
 }
 
 function getWinner(colIdx, rowIdx) {
-  return checkVertical(colIdx, rowIdx);
+  return (
+    checkVertical(colIdx, rowIdx) ||
+    checkHorizontal(colIdx, rowIdx)
+  );
 }
 
 function checkVertical(colIdx, rowIdx) {
+    const numBelow = countAdjacent(colIdx, rowIdx, 0, -1);
+    return numBelow === 3 ? turn : null;
+}
+
+function checkHorizontal(colIdx, rowIdx) {
     const numBelow = countAdjacent(colIdx, rowIdx, 0, -1);
     return numBelow === 3 ? turn : null;
 }
