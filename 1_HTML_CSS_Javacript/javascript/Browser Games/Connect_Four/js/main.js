@@ -90,10 +90,12 @@ function handleDrop(evt) {
     const rowIdx = colArr.indexOf(null);
     console.log(rowIdx);
     // 5) Update the "cell" in `colArr` with whose turn it is.
-    
+    colArr[rowIdx] = turn;
 // 6) Compute and update the state of the game (winner?).
-// 7) Update whose turn it is.
-// 8) All state has been updated - call render()!
+    // 7) Update whose turn it is.
+    turn *= -1;
+    // 8) All state has been updated - call render()!
+    render()
 
 }
 
